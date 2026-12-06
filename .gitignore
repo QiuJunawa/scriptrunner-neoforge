@@ -1,0 +1,13 @@
+build/
+.gradle/
+run/
+*.log
+.idea/
+*.iml
+out/
+.vscode/
+*.class
+*.zip
+
+# Keep the bundled LuaJ dependency needed by the offline build script.
+!libs/luaj-jse-3.0.1.jar
