@@ -2,6 +2,8 @@
 
 纯客户端模组：运行一个 **Lua 脚本**来驱动 Minecraft 客户端——执行命令、看向方块/实体、左右键、切换快捷槽位、按住按键、移动、跳跃、等待。循环、条件、变量、函数全部用原生 Lua 写法，没有自研指令语言。
 
+> 脚本编写与执行规则详见 [SCRIPTING.md](SCRIPTING.md)。
+
 ## 构建
 
 - Minecraft `1.21.1`，NeoForge `21.1.267`，Java `21`，Gradle `8.10+`。
@@ -18,6 +20,7 @@
 | `/sr stop` | 中止当前脚本，释放所有按住的按键/破坏中的方块 |
 | `/sr status` | 查看运行进度 |
 | `/sr list` | 列出脚本目录下的 `.lua` 文件 |
+| `/sr execute <action> <json-args>` | 不运行 Lua 脚本，直接执行一个动作；参数为 JSON 对象 |
 | `/sr help` | 在聊天里打印 API 帮助 |
 
 脚本目录：`<游戏目录>/config/scriptrunner/`，把 `.lua` 脚本放进去即可。

@@ -6,8 +6,11 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.qjz.scriptrunner.client.ScriptRunnerClient;
 import net.minecraft.commands.CommandSourceStack;
 
+import java.util.Map;
+
 import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.Commands.literal;
+import static com.mojang.brigadier.arguments.StringArgumentType.greedyString;
 import static com.mojang.brigadier.arguments.StringArgumentType.getString;
 import static com.mojang.brigadier.arguments.StringArgumentType.word;
 
@@ -24,6 +27,20 @@ public final class ScriptRunnerCommands {
                                     ScriptRunnerClient.INSTANCE.run(getString(ctx, "file"));
                                     return 1;
                                 })))
+                .then(literal("execute")
+                        .then(argument("action", word())
+                                .executes(ctx -> {
+                                    ScriptRunnerClient.INSTANCE.execute(getString(ctx, "action"), Map.of());
+                                    return 1;
+                                })
+                                .then(argument("args", greedyString())
+                                        .executes(ctx -> {
+                                            ScriptRunnerClient.INSTANCE.execute(
+                                                    getString(ctx, "action"),
+                                                    JsonArgs.parseObject(getString(ctx, "args"))
+                                            );
+                                            return 1;
+                                        }))))
                 .then(literal("stop").executes(ctx -> {
                     ScriptRunnerClient.INSTANCE.stop();
                     return 1;
@@ -53,6 +70,20 @@ public final class ScriptRunnerCommands {
                                     ScriptRunnerClient.INSTANCE.run(getString(ctx, "file"));
                                     return 1;
                                 })))
+                .then(literal("execute")
+                        .then(argument("action", word())
+                                .executes(ctx -> {
+                                    ScriptRunnerClient.INSTANCE.execute(getString(ctx, "action"), Map.of());
+                                    return 1;
+                                })
+                                .then(argument("args", greedyString())
+                                        .executes(ctx -> {
+                                            ScriptRunnerClient.INSTANCE.execute(
+                                                    getString(ctx, "action"),
+                                                    JsonArgs.parseObject(getString(ctx, "args"))
+                                            );
+                                            return 1;
+                                        }))))
                 .then(literal("stop").executes(ctx -> {
                     ScriptRunnerClient.INSTANCE.stop();
                     return 1;
@@ -81,6 +112,7 @@ public final class ScriptRunnerCommands {
                 "/sr stop         abort the running script and release held keys",
                 "/sr status       show runner progress",
                 "/sr list         list available scripts",
+                "/sr execute <action> <json-args>  run one action outside a Lua script",
                 "",
                 "Lua actions: command(cmd) | chat(msg, sends to server) | info(..., local only) | ask(..., click [点此作答], returns answer) | sound(name, volume?, pitch?) | slot(0-8)",
                 "look(yaw, pitch?) | rot(dYaw, dPitch?)",

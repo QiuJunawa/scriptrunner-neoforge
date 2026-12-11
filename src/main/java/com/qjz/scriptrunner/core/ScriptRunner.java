@@ -109,6 +109,22 @@ public final class ScriptRunner {
 
     public String scriptName() { return scriptName; }
 
+    /** Execute one action outside a running Lua script, on the current client thread. */
+    public void runOnce(ScriptAction action) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || mc.level == null || mc.gameMode == null) {
+            throw new IllegalStateException("No client world is loaded.");
+        }
+        if (running) {
+            throw new IllegalStateException("A script is already running; stop it before using execute.");
+        }
+        execute(action, mc);
+        if (isHoldAction(action)) {
+            beginHold(action);
+            running = true;
+        }
+    }
+
     // ---- per-tick driver ----
 
     public void tick() {
